@@ -43,7 +43,38 @@ docker build -f docker/Dockerfile -t python-template .
 docker run --rm -it python-template
 ```
 
-The image contains the package with its optional dependencies and starts a Python shell. The development container lives in `.devcontainer/` instead.
+The image contains the package with its optional dependencies and starts a Python shell. It is for users of the package; development happens on the host (see below).
+
+## Development
+
+```bash
+conda env create -f environment.yml
+conda activate python-template
+pip install -e ".[dev,test,optional]"
+```
+
+The env is named after the project so that several projects can live side by side on one machine.
+
+### Sandboxing Claude Code
+
+Claude Code runs on the host, isolated by its built-in sandbox instead of a container. Enable it once for all projects in `~/.claude/settings.json`:
+
+```json
+{
+  "sandbox": {
+    "enabled": true,
+    "allowUnsandboxedCommands": false
+  }
+}
+```
+
+- Supported on macOS, Linux and WSL2. On Linux and WSL2, install `bubblewrap` and `socat` first (`sudo apt-get install bubblewrap socat`). On Windows, run Claude Code in WSL2.
+- Sandboxed commands can write only to the working directory and a temporary folder, and cannot see credentials such as `~/.ssh`. Network access to hosts outside the allowlist goes to the permission mode.
+- `allowUnsandboxedCommands: false` stops Claude from retrying a blocked command outside the sandbox, which auto mode would otherwise do without asking.
+- The sandbox covers Bash commands only; the Read and Edit tools follow the permission rules.
+- Installing into the conda env is blocked, since the env lives outside the project. Add dependencies yourself. If a tool you need writes elsewhere (for example a cache), add that folder to `sandbox.filesystem.allowWrite`.
+
+See the [Claude Code sandboxing docs](https://code.claude.com/docs/en/sandboxing) for the full list of settings.
 
 ## Directory layout
 
@@ -59,6 +90,6 @@ The image contains the package with its optional dependencies and starts a Pytho
 | `packages/` | Package templates for different build configurations |
 | `examples/` | Example scripts |
 | `docker/` | Docker image for users of the package |
-| `.devcontainer/` | Development container (VS Code Dev Containers) |
+| `environment.yml` | conda env for development |
 
 The setup.cfg-based template for old Python versions (`packages/setuptools/pep517/`) was removed. See [v0.0.14](https://github.com/yu9824/python-template/tree/v0.0.14) for the last version whose whole template supported Python 3.7, or [v0.4.0](https://github.com/yu9824/python-template/tree/v0.4.0/packages/setuptools/pep517) for the last copy of that directory (its `src/` already required Python 3.9 there).

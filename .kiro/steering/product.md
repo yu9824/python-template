@@ -17,8 +17,8 @@ GitHub テンプレートリポジトリ。「Use this template」で新しい�
   小物 (`python_template.helpers`: `is_installed`, `dummy_tqdm`,
   `tqdm_joblib`, `deprecated`)。下流でもそのまま使う前提で、テスト付き
 - **実験の置き場**: `notebooks/` (jupytext でペア)、`data/`、`models/`
-- **環境**: conda 環境と Claude Code 入りの Dev Container、
-  利用者向けの Docker イメージ
+- **環境**: 開発用の conda 環境 (`environment.yml`) と、利用者向けの
+  Docker イメージ。Claude Code は組み込みのサンドボックスで隔離する
 
 ## Target Use Cases
 
@@ -36,4 +36,4 @@ GitHub テンプレートリポジトリ。「Use this template」で新しい�
   `python-template`) に限る
 
 ---
-_updated_at: 2026-10-14_
+_updated_at: 2026-12-19_

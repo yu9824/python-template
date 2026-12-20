@@ -32,8 +32,8 @@
 入手したままの元データで書き換えない。加工したものは `data/processed/` へ
 
 ### 環境
-**Location**: `.devcontainer/`、`docker/`
-**Purpose**: `.devcontainer/` は開発用コンテナ (compose + conda 環境)、
+**Location**: `environment.yml`、`docker/`
+**Purpose**: `environment.yml` は開発用の conda 環境 (ホストに作る)、
 `docker/` は利用者向けイメージ (`Dockerfile` と専用の `.dockerignore`)
 
 ### その他
@@ -73,4 +73,4 @@ def run():
   入る前の状態へ戻す
 
 ---
-_updated_at: 2026-11-07_
+_updated_at: 2026-12-19_
