@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-# このライブラリの利用者向けイメージ。開発用のコンテナは .devcontainer/ にある。
+# このライブラリの利用者向けイメージ。
 #
 #   docker build -f docker/Dockerfile -t python-template .
 #   docker run --rm -it python-template

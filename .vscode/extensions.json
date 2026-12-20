@@ -2,7 +2,7 @@
     "recommendations": [
         "ms-python.python",
         // ms-python.python の extensionPack で暗黙に入るが、
-        // .devcontainer/devcontainer.json の python-envs.* 設定が
+        // .vscode/settings.json の python-envs.* 設定が
         // この拡張のものなので明示しておく。
         "ms-python.vscode-python-envs",
         "ms-toolsai.jupyter",

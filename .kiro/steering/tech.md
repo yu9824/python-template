@@ -14,8 +14,8 @@ jupyter など) は開発環境 (conda) にだけ入れる。
   (`vX.Y.Z`) から決まる。`__version__` はインストール済みのメタデータから
   `importlib.metadata.version()` で読み、version file (`_version.py`) は
   作らない
-- **開発環境**: conda 環境 `work` (`environment.yml`)。Dev Container では
-  イメージに焼き込み済みで、自分自身は editable install
+- **開発環境**: ホストの conda 環境 (`environment.yml`)。環境名はプロジェクト
+  名にそろえ、自分自身は editable install で入れる
 
 ## Dependencies
 
@@ -51,7 +51,8 @@ jupyter など) は開発環境 (conda) にだけ入れる。
 ## Development Environment
 
 ### Required Tools
-- Dev Container (VS Code) か、conda + `pip install -e ".[dev,test,optional]"`
+- conda (Miniforge) + `pip install -e ".[dev,test,optional]"`
+- Claude Code のサンドボックス (README の Development 参照)
 - Docker (利用者向けイメージのビルド)
 
 ### Common Commands
@@ -68,12 +69,17 @@ jupyter など) は開発環境 (conda) にだけ入れる。
 
 - **conda は開発環境、pip はライブラリ**: 実験の重い依存は conda で揃え、
   ライブラリの依存宣言 (pyproject.toml) には持ち込まない
-- **Docker は用途で分ける**: `.devcontainer/` は開発用 (道具を足す方向)、
-  `docker/` は利用者向け (wheel だけを入れた最小イメージ)
+- **Claude Code の隔離はコンテナでなくサンドボックスで**: 自律的に動かすときの
+  隔離は、Claude Code 組み込みのサンドボックスで行う。ユーザー設定
+  (`~/.claude/settings.json`) に書くので全プロジェクトに一度で効き、
+  プロジェクトごとのビルドや再ログインが要らない。書き込めるのは作業
+  ディレクトリだけなので、conda 環境への依存の追加は人が行う
+- **Docker は利用者向けだけ**: `docker/` は wheel だけを入れた最小イメージ。
+  開発環境はコンテナにしない
 - **CI は paths で絞る**: 必須チェックにする workflow は `dorny/paths-filter`
   で job 単位に飛ばす (workflow ごと飛ぶと Pending のまま残るため)
 - **リリース**: タグの push で build し、設定すれば PyPI にも出す
   (`HOW_TO_RELEASE.md`)
 
 ---
-_updated_at: 2026-11-07_
+_updated_at: 2026-12-19_
